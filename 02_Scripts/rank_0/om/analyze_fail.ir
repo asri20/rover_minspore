@@ -1,0 +1,1503 @@
+# ===============================================================================================
+# The following shows the last analyze fail log message.
+# ===============================================================================================
+
+----------------------------------------------------
+- Caught exception:
+----------------------------------------------------
+For primitive[Gather], the batch_dims must be in [0,0), but got 0.
+
+----------------------------------------------------
+- C++ Call Stack: (For framework developers)
+----------------------------------------------------
+mindspore\core\ops\ops_func_impl\gather.cc:110 mindspore::ops::GatherFuncImpl::InferShape
+
+----------------------------------------------------
+- The Traceback of Net Construct Code:
+----------------------------------------------------
+# 0 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:419~420, 8~46
+        if not self.sense_flag:
+# 1 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46
+            return self._no_sens_impl(*inputs)
+                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+# 2 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:439~443, 8~45
+        if self.return_grad:
+# 3 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36
+        loss = self.network(*inputs)
+               ^~~~~~~~~~~~~~~~~~~~~
+# 4 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:124, 15~40
+        return self._loss_fn(out, label)
+               ^~~~~~~~~~~~~~~~~~~~~~~~~
+# 5 In file E:\Mindspore_Rover\02_Scripts\train.model.py:98, 15~55
+        return ops.cross_entropy(output, label, self.m)
+               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# 6 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91
+    if target.dtype in [mstype.float32, mstype.float16]:
+# 7 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 11~116
+    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)
+           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# 8 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192~4208, 4~36
+    if ndim == 2:
+# 9 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~93
+        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)
+              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# 10 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23
+        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)
+              ^~~~~~~~~
+# 11 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221~4234, 4~39
+    if weight is not None:
+# 12 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23
+        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)
+              ^~~~~~~~~
+# 13 In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4222, 23~49
+        loss_weights = gather_(weight, target, 0)
+                       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# ===============================================================================================
+# The following shows the IR when the function graphs evaluation fails to help locate the problem.
+# You can search the last ------------------------> to the node which is evaluated failure.
+# Refer to https://www.mindspore.cn/search?inputValue=analyze_fail.ir to get more instructions.
+# ===============================================================================================
+
+# IR entry: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_23
+# Total subgraphs: 0
+
+# Attrs:
+training: 1
+
+# Total params: 25
+# Params:
+%para1_inputs0: <null>
+%para2_inputs1: <null>
+%para3_features.0.weight: <Ref[Tensor[Float32]], (32, 3, 3, 3), ref_key=features.0.weight>  :  has_default
+%para4_features.1.gamma: <Ref[Tensor[Float32]], (32), ref_key=features.1.gamma>  :  has_default
+%para5_features.1.beta: <Ref[Tensor[Float32]], (32), ref_key=features.1.beta>  :  has_default
+%para6_features.1.moving_mean: <Ref[Tensor[Float32]], (32), ref_key=features.1.moving_mean>  :  has_default
+%para7_features.1.moving_variance: <Ref[Tensor[Float32]], (32), ref_key=features.1.moving_variance>  :  has_default
+%para8_features.3.weight: <Ref[Tensor[Float32]], (64, 32, 3, 3), ref_key=features.3.weight>  :  has_default
+%para9_features.4.gamma: <Ref[Tensor[Float32]], (64), ref_key=features.4.gamma>  :  has_default
+%para10_features.4.beta: <Ref[Tensor[Float32]], (64), ref_key=features.4.beta>  :  has_default
+%para11_features.4.moving_mean: <Ref[Tensor[Float32]], (64), ref_key=features.4.moving_mean>  :  has_default
+%para12_features.4.moving_variance: <Ref[Tensor[Float32]], (64), ref_key=features.4.moving_variance>  :  has_default
+%para13_features.7.weight: <Ref[Tensor[Float32]], (128, 64, 3, 3), ref_key=features.7.weight>  :  has_default
+%para14_features.8.gamma: <Ref[Tensor[Float32]], (128), ref_key=features.8.gamma>  :  has_default
+%para15_features.8.beta: <Ref[Tensor[Float32]], (128), ref_key=features.8.beta>  :  has_default
+%para16_features.8.moving_mean: <Ref[Tensor[Float32]], (128), ref_key=features.8.moving_mean>  :  has_default
+%para17_features.8.moving_variance: <Ref[Tensor[Float32]], (128), ref_key=features.8.moving_variance>  :  has_default
+%para18_output_layer.2.weight: <Ref[Tensor[Float32]], (512, 128), ref_key=output_layer.2.weight>  :  has_default
+%para19_output_layer.2.bias: <Ref[Tensor[Float32]], (512), ref_key=output_layer.2.bias>  :  has_default
+%para20_output_layer.3.gamma: <Ref[Tensor[Float32]], (512), ref_key=output_layer.3.gamma>  :  has_default
+%para21_output_layer.3.beta: <Ref[Tensor[Float32]], (512), ref_key=output_layer.3.beta>  :  has_default
+%para22_output_layer.3.moving_mean: <Ref[Tensor[Float32]], (512), ref_key=output_layer.3.moving_mean>  :  has_default
+%para23_output_layer.3.moving_variance: <Ref[Tensor[Float32]], (512), ref_key=output_layer.3.moving_variance>  :  has_default
+%para24_weight: <Ref[Tensor[Float32]], (512, 690), ref_key=weight>  :  has_default
+%para25_s: <Ref[Tensor[Float32]], (), ref_key=s>  :  has_default
+
+subgraph attr:
+training: 1
+subgraph instance: mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_23 : 000001DE99FC0720
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:418~431, 4~19/    def construct(self, *inputs):/
+subgraph @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_23() {
+  %0(CNode_50) = resolve(NameSpace[Entry: 'mindspore.nn.wrap.cell_wrapper.TrainOneStepCell.construct'], mindspore.nn.wrap.cell_wrapper.TrainOneStepCell.construct)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+  %1(CNode_51) = MakeTuple(%para1_inputs0, %para2_inputs1)
+      : (<Tensor[Float32], (64, 3, 112, 112)>, <Tensor[Int32], (64)>) -> (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>)
+      #scope: (Default)
+
+#------------------------> 0
+  %2(CNode_52) = UnpackCall_unpack_call(%0, %1)
+      : (<Func, NoShape>, <Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>) -> (<null>)
+      #scope: (Default)
+  Return(%2)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:419~420, 8~46/        if not self.sense_flag:/
+}
+# Order:
+#   1: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_23:CNode_50{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Entry: 'mindspore.nn.wrap.cell_wrapper.TrainOneStepCell.construct', [2]: ValueNode<Symbol> mindspore.nn.wrap.cell_wrapper.TrainOneStepCell.construct}
+#   2: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_23:CNode_52{[0]: ValueNode<UnpackCall> MetaFuncGraph-unpack_call.53, [1]: CNode_50, [2]: CNode_51}
+#   3: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_23:CNode_54{[0]: ValueNode<Primitive> Return, [1]: CNode_52}
+
+
+subgraph attr:
+core: 1
+subgraph instance: UnpackCall_24 : 000001DE99FC1240
+
+subgraph @UnpackCall_24(%para0_Parameter_25, %para0_Parameter_26) {
+  %0(CNode_55) = TupleGetItem(%para0_Parameter_26, I64(0))
+      : (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>, <Int64, NoShape>) -> (<Tensor[Float32], (64, 3, 112, 112)>)
+      #scope: (Default)
+  %1(CNode_56) = TupleGetItem(%para0_Parameter_26, I64(1))
+      : (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>, <Int64, NoShape>) -> (<Tensor[Int32], (64)>)
+      #scope: (Default)
+
+#------------------------> 1
+  %2(CNode_57) = Parameter_25(%0, %1)
+      : (<Tensor[Float32], (64, 3, 112, 112)>, <Tensor[Int32], (64)>) -> (<null>)
+      #scope: (Default)
+  Return(%2)
+      : (<null>)
+      #scope: (Default)
+}
+# Order:
+#   1: @UnpackCall_24:CNode_57{[0]: param_Parameter_25, [1]: CNode_55, [2]: CNode_56}
+#   2: @UnpackCall_24:CNode_58{[0]: ValueNode<Primitive> Return, [1]: CNode_57}
+
+
+subgraph attr:
+training: 1
+subgraph instance: mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_27 : 000001DE99FC2880
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:418~431, 4~19/    def construct(self, *inputs):/
+subgraph @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_27(%para0_inputs0, %para0_inputs1) {
+
+#------------------------> 2
+  %0(CNode_59) = call @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_28()
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:419~420, 8~46/        if not self.sense_flag:/
+  Return(%0)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:419~420, 8~46/        if not self.sense_flag:/
+}
+# Order:
+#   1: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_27:CNode_59{[0]: ValueNode<FuncGraph> mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_28}
+#   2: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_27:CNode_60{[0]: ValueNode<Primitive> Return, [1]: CNode_59}
+#   3: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_27:CNode_61{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> _no_sens_impl}
+
+
+subgraph attr:
+training: 1
+subgraph instance: mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_28 : 000001DE99FC17D0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:418~431, 4~19/    def construct(self, *inputs):/
+subgraph @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_28 parent: [subgraph @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_27]() {
+  %0(CNode_61) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], _no_sens_impl)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~37/            return self._no_sens_impl(*inputs)/
+  %1(CNode_62) = MakeTuple(%para0_inputs0, %para0_inputs1)
+      : (<Tensor[Float32], (64, 3, 112, 112)>, <Tensor[Int32], (64)>) -> (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:418, 25~31/    def construct(self, *inputs):/
+
+#------------------------> 3
+  %2(CNode_63) = UnpackCall_unpack_call(%0, %1)
+      : (<Func, NoShape>, <Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46/            return self._no_sens_impl(*inputs)/
+  Return(%2)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 12~46/            return self._no_sens_impl(*inputs)/
+}
+# Order:
+#   1: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_28:CNode_63{[0]: ValueNode<UnpackCall> MetaFuncGraph-unpack_call.64, [1]: CNode_61, [2]: CNode_62}
+#   2: @mindspore_nn_wrap_cell_wrapper_TrainOneStepCell_construct_28:CNode_65{[0]: ValueNode<Primitive> Return, [1]: CNode_63}
+
+
+subgraph attr:
+core: 1
+subgraph instance: UnpackCall_29 : 000001DE99FC65B0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46/            return self._no_sens_impl(*inputs)/
+subgraph @UnpackCall_29(%para0_Parameter_30, %para0_Parameter_31) {
+  %0(CNode_66) = TupleGetItem(%para0_Parameter_31, I64(0))
+      : (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>, <Int64, NoShape>) -> (<Tensor[Float32], (64, 3, 112, 112)>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46/            return self._no_sens_impl(*inputs)/
+  %1(CNode_67) = TupleGetItem(%para0_Parameter_31, I64(1))
+      : (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>, <Int64, NoShape>) -> (<Tensor[Int32], (64)>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46/            return self._no_sens_impl(*inputs)/
+
+#------------------------> 4
+  %2(CNode_68) = Parameter_30(%0, %1)
+      : (<Tensor[Float32], (64, 3, 112, 112)>, <Tensor[Int32], (64)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46/            return self._no_sens_impl(*inputs)/
+  Return(%2)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:420, 19~46/            return self._no_sens_impl(*inputs)/
+}
+# Order:
+#   1: @UnpackCall_29:CNode_68{[0]: param_Parameter_30, [1]: CNode_66, [2]: CNode_67}
+#   2: @UnpackCall_29:CNode_69{[0]: ValueNode<Primitive> Return, [1]: CNode_68}
+
+
+subgraph attr:
+training: 1
+subgraph instance: _no_sens_impl_32 : 000001DE99FC33A0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:433~444, 4~19/    def _no_sens_impl(self, *inputs):/
+subgraph @_no_sens_impl_32(%para0_inputs0, %para0_inputs1) {
+
+#------------------------> 5
+  %0(CNode_70) = call @_no_sens_impl_33()
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:439~443, 8~45/        if self.return_grad:/
+  Return(%0)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:439~443, 8~45/        if self.return_grad:/
+}
+# Order:
+#   1: @_no_sens_impl_32:CNode_71{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> network}
+#   2: @_no_sens_impl_32:loss{[0]: ValueNode<UnpackCall> MetaFuncGraph-unpack_call.72, [1]: CNode_71, [2]: CNode_73}
+#   3: @_no_sens_impl_32:CNode_74{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> grad_no_sens}
+#   4: @_no_sens_impl_32:CNode_75{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> network}
+#   5: @_no_sens_impl_32:CNode_76{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> weights}
+#   6: @_no_sens_impl_77:CNode_78{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   7: @_no_sens_impl_32:CNode_79{[0]: CNode_74, [1]: CNode_75, [2]: CNode_76}
+#   8: @_no_sens_impl_32:grads{[0]: ValueNode<UnpackCall> MetaFuncGraph-unpack_call.80, [1]: CNode_79, [2]: CNode_73}
+#   9: @_no_sens_impl_32:CNode_81{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> grad_reducer}
+#  10: @_no_sens_impl_77:CNode_82{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  11: @_no_sens_impl_32:grads{[0]: CNode_81, [1]: grads}
+#  12: @_no_sens_impl_32:CNode_83{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.nn.wrap.cell_wrapper', [2]: ValueNode<Symbol> F}
+#  13: @_no_sens_impl_32:CNode_84{[0]: ValueNode<Primitive> getattr, [1]: CNode_83, [2]: ValueNode<StringImm> depend}
+#  14: @_no_sens_impl_32:CNode_85{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>', [2]: ValueNode<Symbol> optimizer}
+#  15: @_no_sens_impl_77:CNode_86{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  16: @_no_sens_impl_32:CNode_87{[0]: CNode_85, [1]: grads}
+#  17: @_no_sens_impl_77:CNode_88{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  18: @_no_sens_impl_32:loss{[0]: CNode_84, [1]: loss, [2]: CNode_87}
+#  19: @_no_sens_impl_32:CNode_70{[0]: ValueNode<FuncGraph> _no_sens_impl_33}
+#  20: @_no_sens_impl_32:CNode_89{[0]: ValueNode<Primitive> Return, [1]: CNode_70}
+
+
+subgraph attr:
+training: 1
+subgraph instance: _no_sens_impl_33 : 000001DE99FC6020
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:433~444, 4~19/    def _no_sens_impl(self, *inputs):/
+subgraph @_no_sens_impl_33 parent: [subgraph @_no_sens_impl_32]() {
+
+#------------------------> 6
+  %0(CNode_90) = call @_no_sens_impl_34()
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:439~443, 8~45/        if self.return_grad:/
+  Return(%0)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:439~443, 8~45/        if self.return_grad:/
+}
+# Order:
+#   1: @_no_sens_impl_33:CNode_90{[0]: ValueNode<FuncGraph> _no_sens_impl_34}
+#   2: @_no_sens_impl_33:CNode_91{[0]: ValueNode<Primitive> Return, [1]: CNode_90}
+
+
+subgraph attr:
+training: 1
+subgraph instance: _no_sens_impl_34 : 000001DE99FC49E0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:433~444, 4~19/    def _no_sens_impl(self, *inputs):/
+subgraph @_no_sens_impl_34 parent: [subgraph @_no_sens_impl_32]() {
+  %0(CNode_83) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.nn.wrap.cell_wrapper'], F)
+      : (<External, NoShape>, <External, NoShape>) -> (<External, NoShape>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:438, 15~16/        loss = F.depend(loss, self.optimizer(grads))/
+  %1(CNode_84) = getattr(%0, "depend")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:438, 15~23/        loss = F.depend(loss, self.optimizer(grads))/
+  %2(CNode_71) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], network)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~27/        loss = self.network(*inputs)/
+  %3(CNode_73) = MakeTuple(%para0_inputs0, %para0_inputs1)
+      : (<Tensor[Float32], (64, 3, 112, 112)>, <Tensor[Int32], (64)>) -> (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:433, 29~35/    def _no_sens_impl(self, *inputs):/
+
+#------------------------> 7
+  %4(loss) = UnpackCall_unpack_call(%2, %3)
+      : (<Func, NoShape>, <Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36/        loss = self.network(*inputs)/
+  %5(CNode_85) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], optimizer)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:438, 30~44/        loss = F.depend(loss, self.optimizer(grads))/
+  %6(CNode_81) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], grad_reducer)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:437, 16~33/        grads = self.grad_reducer(grads)/
+  %7(CNode_74) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], grad_no_sens)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:436, 16~33/        grads = self.grad_no_sens(self.network, self.weights)(*inputs)/
+  %8(CNode_75) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], network)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:436, 34~46/        grads = self.grad_no_sens(self.network, self.weights)(*inputs)/
+  %9(CNode_76) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<TrainOneStepCell::2055572312448>'], weights)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:436, 48~60/        grads = self.grad_no_sens(self.network, self.weights)(*inputs)/
+  %10(CNode_79) = %7(%8, %9)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:436, 16~61/        grads = self.grad_no_sens(self.network, self.weights)(*inputs)/
+  %11(grads) = UnpackCall_unpack_call(%10, %3)
+      : (<null>, <Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:436, 16~70/        grads = self.grad_no_sens(self.network, self.weights)(*inputs)/
+  %12(grads) = %6(%11)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:437, 16~40/        grads = self.grad_reducer(grads)/
+  %13(CNode_87) = %5(%12)
+      : (<null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:438, 30~51/        loss = F.depend(loss, self.optimizer(grads))/
+  %14(loss) = %1(%4, %13)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:438, 15~52/        loss = F.depend(loss, self.optimizer(grads))/
+  Return(%14)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:444, 8~19/        return loss/
+}
+# Order:
+#   1: @_no_sens_impl_34:CNode_92{[0]: ValueNode<Primitive> Return, [1]: loss}
+
+
+subgraph attr:
+core: 1
+subgraph instance: UnpackCall_35 : 000001DE99FC4F70
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36/        loss = self.network(*inputs)/
+subgraph @UnpackCall_35(%para0_Parameter_36, %para0_Parameter_37) {
+  %0(loss) = TupleGetItem(%para0_Parameter_37, I64(0))
+      : (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>, <Int64, NoShape>) -> (<Tensor[Float32], (64, 3, 112, 112)>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36/        loss = self.network(*inputs)/
+  %1(loss) = TupleGetItem(%para0_Parameter_37, I64(1))
+      : (<Tuple[Tensor[Float32],Tensor[Int32]], TupleShape((64, 3, 112, 112), (64))>, <Int64, NoShape>) -> (<Tensor[Int32], (64)>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36/        loss = self.network(*inputs)/
+
+#------------------------> 8
+  %2(loss) = Parameter_36(%0, %1)
+      : (<Tensor[Float32], (64, 3, 112, 112)>, <Tensor[Int32], (64)>) -> (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36/        loss = self.network(*inputs)/
+  Return(%2)
+      : (<null>)
+      #scope: (Default)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:435, 15~36/        loss = self.network(*inputs)/
+}
+# Order:
+#   1: @UnpackCall_35:loss{[0]: param_Parameter_36, [1]: loss, [2]: loss}
+#   2: @UnpackCall_35:loss{[0]: ValueNode<Primitive> Return, [1]: loss}
+
+
+subgraph attr:
+training: 1
+subgraph instance: mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38 : 000001DE99FC5A90
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:122~124, 4~40/    def construct(self, data, label):/
+subgraph @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38(%para0_data, %para0_label) {
+  %0(CNode_93) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<WithLossCell::2055572312208>'], _loss_fn)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:124, 15~28/        return self._loss_fn(out, label)/
+  %1(CNode_94) = resolve(NameSpace[ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<WithLossCell::2055572312208>'], _backbone)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:123, 14~28/        out = self._backbone(data)/
+  %2(out) = %1(%para0_data)
+      : (<Tensor[Float32], (64, 3, 112, 112)>) -> (<Tensor[Float32], (64, 512)>)
+      #scope: (Default/network-WithLossCell)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:123, 14~34/        out = self._backbone(data)/
+
+#------------------------> 9
+  %3(CNode_95) = %0(%2, %para0_label)
+      : (<Tensor[Float32], (64, 512)>, <Tensor[Int32], (64)>) -> (<null>)
+      #scope: (Default/network-WithLossCell)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:124, 15~40/        return self._loss_fn(out, label)/
+  Return(%3)
+      : (<null>)
+      #scope: (Default/network-WithLossCell)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\nn\wrap\cell_wrapper.py:124, 8~40/        return self._loss_fn(out, label)/
+}
+# Order:
+#   1: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:CNode_94{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<WithLossCell::2055572312208>', [2]: ValueNode<Symbol> _backbone}
+#   2: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:CNode_96{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   4: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:out{[0]: CNode_94, [1]: param_data}
+#   5: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:CNode_93{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:mindspore.nn.wrap.cell_wrapper..<WithLossCell::2055572312208>', [2]: ValueNode<Symbol> _loss_fn}
+#   6: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:CNode_97{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   8: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:CNode_95{[0]: CNode_93, [1]: out, [2]: param_label}
+#   9: @mindspore_nn_wrap_cell_wrapper_WithLossCell_construct_38:CNode_98{[0]: ValueNode<Primitive> Return, [1]: CNode_95}
+
+
+subgraph attr:
+training: 1
+subgraph instance: __main___ArcFaceLoss_construct_39 : 000001DE99FC4450
+# In file E:\Mindspore_Rover\02_Scripts\train.model.py:75~98, 4~55/    def construct(self, input_embedding, label):/
+subgraph @__main___ArcFaceLoss_construct_39(%para0_input_embedding, %para0_label) {
+  %0(CNode_99) = resolve(NameSpace[SymbolStr: 'Namespace:__main__'], ops)
+      : (<External, NoShape>, <External, NoShape>) -> (<External, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:77, 31~34/        square_sum_embedding = ops.sum(ops.square(input_embedding), 1)/
+  %1(CNode_100) = getattr(%0, "cross_entropy")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:98, 15~32/        return ops.cross_entropy(output, label, self.m)/
+  %2(CNode_101) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], mul)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:96, 8~24/        output *= self.s/
+  %3(CNode_102) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], add)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 17~60/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %4(CNode_103) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], mul)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 17~30/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %5(CNode_104) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], one_hot)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 18~30/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %6(CNode_105) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], num_classes)
+      : (<External, NoShape>, <External, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 38~54/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %7(CNode_106) = resolve(NameSpace[SymbolStr: 'Namespace:__main__'], __ms_tensor_func__)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 56~79/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %8(CNode_107) = resolve(NameSpace[SymbolStr: 'Namespace:__main__'], ms)
+      : (<External, NoShape>, <External, NoShape>) -> (<External, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 68~70/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %9(CNode_108) = getattr(%8, "float32")
+      : (<External, NoShape>, <String, NoShape>) -> (<TypeType, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 68~78/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %10(CNode_109) = %7(F32(1), %9)
+      : (<Float32, NoShape>, <TypeType, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 56~79/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %11(CNode_110) = resolve(NameSpace[SymbolStr: 'Namespace:__main__'], __ms_tensor_func__)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 81~104/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %12(CNode_111) = getattr(%8, "float32")
+      : (<External, NoShape>, <String, NoShape>) -> (<TypeType, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 93~103/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %13(CNode_112) = %11(F32(0), %12)
+      : (<Float32, NoShape>, <TypeType, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 81~104/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %14(one_hot) = %5(%para0_label, %6, %10, %13)
+      : (<Tensor[Int32], (64)>, <Int64, NoShape>, <Tensor[Float32], ()>, <Tensor[Float32], ()>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:94, 18~105/        one_hot = self.one_hot(label, self.num_classes, Tensor(1.0, ms.float32), Tensor(0.0, ms.float32))/
+  %15(CNode_113) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], sub)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 14~71/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %16(CNode_114) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], mul)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 14~41/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %17(CNode_115) = getattr(%0, "matmul")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:87, 20~30/        cos_theta = ops.matmul(norm_embedding, norm_weight)/
+  %18(CNode_116) = getattr(%0, "div")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 25~32/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %19(CNode_117) = getattr(%0, "sqrt")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 50~58/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %20(CNode_118) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], add)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 59~92/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %21(CNode_119) = getattr(%0, "expand_dims")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:78, 33~48/        expanded_sum_embedding = ops.expand_dims(square_sum_embedding, 1)/
+  %22(CNode_120) = getattr(%0, "sum")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:77, 31~38/        square_sum_embedding = ops.sum(ops.square(input_embedding), 1)/
+  %23(CNode_121) = getattr(%0, "square")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:77, 39~49/        square_sum_embedding = ops.sum(ops.square(input_embedding), 1)/
+  %24(CNode_122) = %23(%para0_input_embedding)
+      : (<Tensor[Float32], (64, 512)>) -> (<Tensor[Float32], (64, 512)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:77, 39~66/        square_sum_embedding = ops.sum(ops.square(input_embedding), 1)/
+  %25(square_sum_embedding) = %22(%24, I64(1))
+      : (<Tensor[Float32], (64, 512)>, <Int64, NoShape>) -> (<Tensor[Float32], (64)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:77, 31~70/        square_sum_embedding = ops.sum(ops.square(input_embedding), 1)/
+  %26(expanded_sum_embedding) = %21(%25, I64(1))
+      : (<Tensor[Float32], (64)>, <Int64, NoShape>) -> (<Tensor[Float32], (64, 1)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:78, 33~73/        expanded_sum_embedding = ops.expand_dims(square_sum_embedding, 1)/
+  %27(CNode_123) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], eps)
+      : (<External, NoShape>, <External, NoShape>) -> (<Float32, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 84~92/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %28(CNode_124) = %20(%26, %27)
+      : (<Tensor[Float32], (64, 1)>, <Float32, NoShape>) -> (<Tensor[Float32], (64, 1)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 59~92/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %29(CNode_125) = %19(%28)
+      : (<Tensor[Float32], (64, 1)>) -> (<Tensor[Float32], (64, 1)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 50~93/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %30(norm_embedding) = %18(%para0_input_embedding, %29)
+      : (<Tensor[Float32], (64, 512)>, <Tensor[Float32], (64, 1)>) -> (<Tensor[Float32], (64, 512)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:79, 25~94/        norm_embedding = ops.div(input_embedding, ops.sqrt(expanded_sum_embedding + self.eps))/
+  %31(CNode_126) = getattr(%0, "div")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 22~29/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %32(CNode_127) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], weight)
+      : (<External, NoShape>, <External, NoShape>) -> (<Ref[Tensor[Float32]], (512, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:82, 47~58/        square_sum_weight = ops.sum(ops.square(self.weight), 0)/
+  %33(CNode_128) = getattr(%0, "sqrt")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 43~51/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %34(CNode_129) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], add)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 52~82/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %35(CNode_130) = getattr(%0, "expand_dims")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:83, 30~45/        expanded_sum_weight = ops.expand_dims(square_sum_weight, 0)/
+  %36(CNode_131) = getattr(%0, "sum")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:82, 28~35/        square_sum_weight = ops.sum(ops.square(self.weight), 0)/
+  %37(CNode_132) = getattr(%0, "square")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:82, 36~46/        square_sum_weight = ops.sum(ops.square(self.weight), 0)/
+  %38(CNode_133) = %37(%32)
+      : (<Ref[Tensor[Float32]], (512, 690)>) -> (<Tensor[Float32], (512, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:82, 36~59/        square_sum_weight = ops.sum(ops.square(self.weight), 0)/
+  %39(square_sum_weight) = %36(%38, I64(0))
+      : (<Tensor[Float32], (512, 690)>, <Int64, NoShape>) -> (<Tensor[Float32], (690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:82, 28~63/        square_sum_weight = ops.sum(ops.square(self.weight), 0)/
+  %40(expanded_sum_weight) = %35(%39, I64(0))
+      : (<Tensor[Float32], (690)>, <Int64, NoShape>) -> (<Tensor[Float32], (1, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:83, 30~67/        expanded_sum_weight = ops.expand_dims(square_sum_weight, 0)/
+  %41(CNode_134) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], eps)
+      : (<External, NoShape>, <External, NoShape>) -> (<Float32, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 74~82/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %42(CNode_135) = %34(%40, %41)
+      : (<Tensor[Float32], (1, 690)>, <Float32, NoShape>) -> (<Tensor[Float32], (1, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 52~82/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %43(CNode_136) = %33(%42)
+      : (<Tensor[Float32], (1, 690)>) -> (<Tensor[Float32], (1, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 43~83/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %44(norm_weight) = %31(%32, %43)
+      : (<Ref[Tensor[Float32]], (512, 690)>, <Tensor[Float32], (1, 690)>) -> (<Tensor[Float32], (512, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:84, 22~84/        norm_weight = ops.div(self.weight, ops.sqrt(expanded_sum_weight + self.eps))/
+  %45(cos_theta) = %17(%30, %44)
+      : (<Tensor[Float32], (64, 512)>, <Tensor[Float32], (512, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:87, 20~59/        cos_theta = ops.matmul(norm_embedding, norm_weight)/
+  %46(CNode_137) = getattr(%0, "cos")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 26~33/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %47(CNode_138) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], m)
+      : (<External, NoShape>, <External, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 34~40/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %48(CNode_139) = %46(%47)
+      : (<Tensor[Float32], ()>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 26~41/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %49(CNode_140) = %16(%45, %48)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], ()>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 14~41/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %50(CNode_141) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], mul)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 44~71/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %51(CNode_142) = getattr(%0, "sqrt")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 20~28/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %52(CNode_143) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], add)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 29~79/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %53(CNode_144) = getattr(%0, "square")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 29~39/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %54(CNode_145) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], sub)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 40~67/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %55(CNode_146) = getattr(%0, "square")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 46~56/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %56(CNode_147) = %55(%45)
+      : (<Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 46~67/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %57(CNode_148) = %54(F32(1), %56)
+      : (<Float32, NoShape>, <Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 40~67/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %58(CNode_149) = %53(%57)
+      : (<Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 29~68/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %59(CNode_150) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], eps)
+      : (<External, NoShape>, <External, NoShape>) -> (<Float32, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 71~79/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %60(CNode_151) = %52(%58, %59)
+      : (<Tensor[Float32], (64, 690)>, <Float32, NoShape>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 29~79/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %61(sin_theta) = %51(%60)
+      : (<Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:91, 20~80/        sin_theta = ops.sqrt(ops.square(1.0 - ops.square(cos_theta)) + self.eps)/
+  %62(CNode_152) = getattr(%0, "sin")
+      : (<External, NoShape>, <String, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 56~63/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %63(CNode_153) = %62(%47)
+      : (<Tensor[Float32], ()>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 56~71/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %64(CNode_154) = %50(%61, %63)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], ()>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 44~71/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %65(phi) = %15(%49, %64)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:92, 14~71/        phi = cos_theta * ops.cos(self.m) - sin_theta * ops.sin(self.m)/
+  %66(CNode_155) = %4(%14, %65)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 17~30/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %67(CNode_156) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], mul)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 33~60/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %68(CNode_157) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], sub)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 34~47/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %69(CNode_158) = %68(F32(1), %14)
+      : (<Float32, NoShape>, <Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 34~47/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %70(CNode_159) = %67(%69, %45)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 33~60/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %71(output) = %3(%66, %70)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], (64, 690)>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:95, 17~60/        output = one_hot * phi + (1.0 - one_hot) * cos_theta/
+  %72(CNode_160) = resolve(NameSpace[ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>'], s)
+      : (<External, NoShape>, <External, NoShape>) -> (<Ref[Tensor[Float32]], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:96, 18~24/        output *= self.s/
+  %73(output) = %2(%71, %72)
+      : (<Tensor[Float32], (64, 690)>, <Ref[Tensor[Float32]], ()>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:96, 8~24/        output *= self.s/
+
+#------------------------> 10
+  %74(CNode_161) = %1(%73, %para0_label, %47)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Int32], (64)>, <Tensor[Float32], ()>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:98, 15~55/        return ops.cross_entropy(output, label, self.m)/
+  Return(%74)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file E:\Mindspore_Rover\02_Scripts\train.model.py:98, 8~55/        return ops.cross_entropy(output, label, self.m)/
+}
+# Order:
+#   1: @__main___ArcFaceLoss_construct_39:CNode_99{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:__main__', [2]: ValueNode<Symbol> ops}
+#   2: @__main___ArcFaceLoss_construct_39:CNode_120{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> sum}
+#   3: @__main___ArcFaceLoss_construct_39:CNode_121{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> square}
+#   4: @__main___ArcFaceLoss_construct_39:CNode_162{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   6: @__main___ArcFaceLoss_construct_39:CNode_122{[0]: CNode_121, [1]: param_input_embedding}
+#   7: @__main___ArcFaceLoss_construct_39:CNode_163{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   9: @__main___ArcFaceLoss_construct_39:square_sum_embedding{[0]: CNode_120, [1]: CNode_122, [2]: ValueNode<Int64Imm> 1}
+#  10: @__main___ArcFaceLoss_construct_39:CNode_119{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> expand_dims}
+#  11: @__main___ArcFaceLoss_construct_39:CNode_164{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  13: @__main___ArcFaceLoss_construct_39:expanded_sum_embedding{[0]: CNode_119, [1]: square_sum_embedding, [2]: ValueNode<Int64Imm> 1}
+#  14: @__main___ArcFaceLoss_construct_39:CNode_116{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> div}
+#  15: @__main___ArcFaceLoss_construct_39:CNode_117{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> sqrt}
+#  16: @__main___ArcFaceLoss_construct_39:CNode_123{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> eps}
+#  17: @__main___ArcFaceLoss_construct_39:CNode_118{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> add}
+#  18: @__main___ArcFaceLoss_construct_39:CNode_124{[0]: CNode_118, [1]: expanded_sum_embedding, [2]: CNode_123}
+#  19: @__main___ArcFaceLoss_construct_39:CNode_165{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  21: @__main___ArcFaceLoss_construct_39:CNode_125{[0]: CNode_117, [1]: CNode_124}
+#  22: @__main___ArcFaceLoss_construct_39:CNode_166{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  24: @__main___ArcFaceLoss_construct_39:norm_embedding{[0]: CNode_116, [1]: param_input_embedding, [2]: CNode_125}
+#  25: @__main___ArcFaceLoss_construct_39:CNode_131{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> sum}
+#  26: @__main___ArcFaceLoss_construct_39:CNode_132{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> square}
+#  27: @__main___ArcFaceLoss_construct_39:CNode_127{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> weight}
+#  28: @__main___ArcFaceLoss_construct_39:CNode_167{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  30: @__main___ArcFaceLoss_construct_39:CNode_133{[0]: CNode_132, [1]: CNode_127}
+#  31: @__main___ArcFaceLoss_construct_39:CNode_168{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  33: @__main___ArcFaceLoss_construct_39:square_sum_weight{[0]: CNode_131, [1]: CNode_133, [2]: ValueNode<Int64Imm> 0}
+#  34: @__main___ArcFaceLoss_construct_39:CNode_130{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> expand_dims}
+#  35: @__main___ArcFaceLoss_construct_39:CNode_169{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  37: @__main___ArcFaceLoss_construct_39:expanded_sum_weight{[0]: CNode_130, [1]: square_sum_weight, [2]: ValueNode<Int64Imm> 0}
+#  38: @__main___ArcFaceLoss_construct_39:CNode_126{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> div}
+#  39: @__main___ArcFaceLoss_construct_39:CNode_128{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> sqrt}
+#  40: @__main___ArcFaceLoss_construct_39:CNode_134{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> eps}
+#  41: @__main___ArcFaceLoss_construct_39:CNode_129{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> add}
+#  42: @__main___ArcFaceLoss_construct_39:CNode_135{[0]: CNode_129, [1]: expanded_sum_weight, [2]: CNode_134}
+#  43: @__main___ArcFaceLoss_construct_39:CNode_170{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  45: @__main___ArcFaceLoss_construct_39:CNode_136{[0]: CNode_128, [1]: CNode_135}
+#  46: @__main___ArcFaceLoss_construct_39:CNode_171{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  48: @__main___ArcFaceLoss_construct_39:norm_weight{[0]: CNode_126, [1]: CNode_127, [2]: CNode_136}
+#  49: @__main___ArcFaceLoss_construct_39:CNode_115{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> matmul}
+#  50: @__main___ArcFaceLoss_construct_39:CNode_172{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  52: @__main___ArcFaceLoss_construct_39:cos_theta{[0]: CNode_115, [1]: norm_embedding, [2]: norm_weight}
+#  53: @__main___ArcFaceLoss_construct_39:CNode_142{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> sqrt}
+#  54: @__main___ArcFaceLoss_construct_39:CNode_144{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> square}
+#  55: @__main___ArcFaceLoss_construct_39:CNode_146{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> square}
+#  56: @__main___ArcFaceLoss_construct_39:CNode_173{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  58: @__main___ArcFaceLoss_construct_39:CNode_147{[0]: CNode_146, [1]: cos_theta}
+#  59: @__main___ArcFaceLoss_construct_39:CNode_145{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> sub}
+#  60: @__main___ArcFaceLoss_construct_39:CNode_148{[0]: CNode_145, [1]: ValueNode<FP32Imm> 1, [2]: CNode_147}
+#  61: @__main___ArcFaceLoss_construct_39:CNode_174{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  63: @__main___ArcFaceLoss_construct_39:CNode_149{[0]: CNode_144, [1]: CNode_148}
+#  64: @__main___ArcFaceLoss_construct_39:CNode_150{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> eps}
+#  65: @__main___ArcFaceLoss_construct_39:CNode_143{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> add}
+#  66: @__main___ArcFaceLoss_construct_39:CNode_151{[0]: CNode_143, [1]: CNode_149, [2]: CNode_150}
+#  67: @__main___ArcFaceLoss_construct_39:CNode_175{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  69: @__main___ArcFaceLoss_construct_39:sin_theta{[0]: CNode_142, [1]: CNode_151}
+#  70: @__main___ArcFaceLoss_construct_39:CNode_137{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> cos}
+#  71: @__main___ArcFaceLoss_construct_39:CNode_138{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> m}
+#  72: @__main___ArcFaceLoss_construct_39:CNode_176{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  74: @__main___ArcFaceLoss_construct_39:CNode_139{[0]: CNode_137, [1]: CNode_138}
+#  75: @__main___ArcFaceLoss_construct_39:CNode_114{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> mul}
+#  76: @__main___ArcFaceLoss_construct_39:CNode_140{[0]: CNode_114, [1]: cos_theta, [2]: CNode_139}
+#  77: @__main___ArcFaceLoss_construct_39:CNode_152{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> sin}
+#  78: @__main___ArcFaceLoss_construct_39:CNode_177{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  80: @__main___ArcFaceLoss_construct_39:CNode_153{[0]: CNode_152, [1]: CNode_138}
+#  81: @__main___ArcFaceLoss_construct_39:CNode_141{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> mul}
+#  82: @__main___ArcFaceLoss_construct_39:CNode_154{[0]: CNode_141, [1]: sin_theta, [2]: CNode_153}
+#  83: @__main___ArcFaceLoss_construct_39:CNode_113{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> sub}
+#  84: @__main___ArcFaceLoss_construct_39:phi{[0]: CNode_113, [1]: CNode_140, [2]: CNode_154}
+#  85: @__main___ArcFaceLoss_construct_39:CNode_104{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> one_hot}
+#  86: @__main___ArcFaceLoss_construct_39:CNode_105{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> num_classes}
+#  88: @__main___ArcFaceLoss_construct_39:CNode_107{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:__main__', [2]: ValueNode<Symbol> ms}
+#  89: @__main___ArcFaceLoss_construct_39:CNode_108{[0]: ValueNode<Primitive> getattr, [1]: CNode_107, [2]: ValueNode<StringImm> float32}
+#  90: @__main___ArcFaceLoss_construct_39:CNode_178{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  92: @__main___ArcFaceLoss_construct_39:CNode_106{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:__main__', [2]: ValueNode<Symbol> __ms_tensor_func__}
+#  93: @__main___ArcFaceLoss_construct_39:CNode_109{[0]: CNode_106, [1]: ValueNode<FP32Imm> 1, [2]: CNode_108}
+#  95: @__main___ArcFaceLoss_construct_39:CNode_111{[0]: ValueNode<Primitive> getattr, [1]: CNode_107, [2]: ValueNode<StringImm> float32}
+#  96: @__main___ArcFaceLoss_construct_39:CNode_179{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  98: @__main___ArcFaceLoss_construct_39:CNode_110{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:__main__', [2]: ValueNode<Symbol> __ms_tensor_func__}
+#  99: @__main___ArcFaceLoss_construct_39:CNode_112{[0]: CNode_110, [1]: ValueNode<FP32Imm> 0, [2]: CNode_111}
+# 100: @__main___ArcFaceLoss_construct_39:CNode_180{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+# 102: @__main___ArcFaceLoss_construct_39:one_hot{[0]: CNode_104, [1]: param_label, [2]: CNode_105, [3]: CNode_109, [4]: CNode_112}
+# 103: @__main___ArcFaceLoss_construct_39:CNode_103{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> mul}
+# 104: @__main___ArcFaceLoss_construct_39:CNode_155{[0]: CNode_103, [1]: one_hot, [2]: phi}
+# 105: @__main___ArcFaceLoss_construct_39:CNode_157{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> sub}
+# 106: @__main___ArcFaceLoss_construct_39:CNode_158{[0]: CNode_157, [1]: ValueNode<FP32Imm> 1, [2]: one_hot}
+# 107: @__main___ArcFaceLoss_construct_39:CNode_156{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> mul}
+# 108: @__main___ArcFaceLoss_construct_39:CNode_159{[0]: CNode_156, [1]: CNode_158, [2]: cos_theta}
+# 109: @__main___ArcFaceLoss_construct_39:CNode_102{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> add}
+# 110: @__main___ArcFaceLoss_construct_39:output{[0]: CNode_102, [1]: CNode_155, [2]: CNode_159}
+# 111: @__main___ArcFaceLoss_construct_39:CNode_101{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> mul}
+# 112: @__main___ArcFaceLoss_construct_39:CNode_160{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> ClassMember: 'Namespace:__main__..<ArcFaceLoss::2054480685152>', [2]: ValueNode<Symbol> s}
+# 113: @__main___ArcFaceLoss_construct_39:output{[0]: CNode_101, [1]: output, [2]: CNode_160}
+# 114: @__main___ArcFaceLoss_construct_39:CNode_100{[0]: ValueNode<Primitive> getattr, [1]: CNode_99, [2]: ValueNode<StringImm> cross_entropy}
+# 115: @__main___ArcFaceLoss_construct_39:CNode_181{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+# 117: @__main___ArcFaceLoss_construct_39:CNode_161{[0]: CNode_100, [1]: output, [2]: param_label, [3]: CNode_138}
+# 118: @__main___ArcFaceLoss_construct_39:CNode_182{[0]: ValueNode<Primitive> Return, [1]: CNode_161}
+
+
+subgraph attr:
+subgraph instance: cross_entropy_40 : 000001DE9C388EA0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010~4104, 0~116/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+subgraph @cross_entropy_40(%para0_input, %para0_target, %para0_weight) {
+  %0(CNode_183) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], _check_cross_entropy_inputs)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4100, 4~31/    _check_cross_entropy_inputs(input, target, weight, ignore_index, reduction, label_smoothing)/
+  %1(CNode_184) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], neg)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010, 59~63/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+  %2(CNode_185) = %1(I64(100))
+      : (<Int64, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010, 59~63/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+  %3(CNode_186) = %0(%para0_input, %para0_target, %para0_weight, %2, "mean", F32(0))
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Int32], (64)>, <Tensor[Float32], ()>, <Int64, NoShape>, <String, NoShape>, <Float32, NoShape>) -> (<None, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4100, 4~96/    _check_cross_entropy_inputs(input, target, weight, ignore_index, reduction, label_smoothing)/
+  %4(CNode_187) = StopGradient(%3)
+      : (<None, NoShape>) -> (<None, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010~4104, 0~116/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+  %5(CNode_188) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], contains)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 7~55/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %6(CNode_189) = getattr(%para0_target, "dtype")
+      : (<Tensor[Int32], (64)>, <String, NoShape>) -> (<TypeType, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 7~19/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %7(CNode_190) = resolve(NameSpace[CommonOPS: 'Namespace:mindspore._extends.parse.trope'], make_list)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 23~55/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %8(CNode_191) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], mstype)
+      : (<External, NoShape>, <External, NoShape>) -> (<External, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 24~30/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %9(CNode_192) = getattr(%8, "float32")
+      : (<External, NoShape>, <String, NoShape>) -> (<TypeType, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 24~38/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %10(CNode_193) = getattr(%8, "float16")
+      : (<External, NoShape>, <String, NoShape>) -> (<TypeType, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 40~54/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %11(CNode_194) = %7(%9, %10)
+      : (<TypeType, NoShape>, <TypeType, NoShape>) -> (<List[TypeType*2], ListShape[NoShape, NoShape]>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 23~55/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %12(CNode_195) = %5(%6, %11)
+      : (<TypeType, NoShape>, <List[TypeType*2], ListShape[NoShape, NoShape]>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102, 7~55/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %13(CNode_196) = Cond(%12, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %14(CNode_197) = Switch(%13, @cross_entropy_198, @cross_entropy_41)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+
+#------------------------> 11
+  %15(CNode_199) = %14()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+  %16(CNode_200) = Depend(%15, %4) primitive_attrs: {side_effect_propagate: I64(1)} cnode_attrs: {topo_sort_rhs_first: Bool(1)}
+      : (<null>, <None, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+  Return(%16)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+}
+# Order:
+#   1: @cross_entropy_40:CNode_183{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> _check_cross_entropy_inputs}
+#   2: @cross_entropy_201:CNode_202{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   3: @cross_entropy_40:CNode_186{[0]: CNode_183, [1]: param_input, [2]: param_target, [3]: param_weight, [4]: CNode_185, [5]: ValueNode<StringImm> mean, [6]: ValueNode<FP32Imm> 0}
+#   4: @cross_entropy_40:CNode_203{[0]: ValueNode<Primitive> getattr, [1]: param_input, [2]: ValueNode<StringImm> ndim}
+#   5: @cross_entropy_40:CNode_204{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> eq}
+#   6: @cross_entropy_40:CNode_205{[0]: CNode_204, [1]: CNode_203, [2]: ValueNode<Int64Imm> 1}
+#   7: @cross_entropy_40:CNode_206{[0]: ValueNode<Primitive> Cond, [1]: CNode_205, [2]: ValueNode<BoolImm> false}
+#   8: @cross_entropy_40:CNode_207{[0]: ValueNode<Primitive> Switch, [1]: CNode_206, [2]: ValueNode<FuncGraph> cross_entropy_208, [3]: ValueNode<FuncGraph> cross_entropy_209}
+#   9: @cross_entropy_40:class_dim{[0]: CNode_207}
+#  10: @cross_entropy_40:CNode_189{[0]: ValueNode<Primitive> getattr, [1]: param_target, [2]: ValueNode<StringImm> dtype}
+#  11: @cross_entropy_40:CNode_190{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> make_list}
+#  12: @cross_entropy_40:CNode_191{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> mstype}
+#  13: @cross_entropy_40:CNode_192{[0]: ValueNode<Primitive> getattr, [1]: CNode_191, [2]: ValueNode<StringImm> float32}
+#  14: @cross_entropy_40:CNode_193{[0]: ValueNode<Primitive> getattr, [1]: CNode_191, [2]: ValueNode<StringImm> float16}
+#  15: @cross_entropy_40:CNode_194{[0]: CNode_190, [1]: CNode_192, [2]: CNode_193}
+#  16: @cross_entropy_40:CNode_188{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> contains}
+#  17: @cross_entropy_40:CNode_195{[0]: CNode_188, [1]: CNode_189, [2]: CNode_194}
+#  18: @cross_entropy_40:CNode_196{[0]: ValueNode<Primitive> Cond, [1]: CNode_195, [2]: ValueNode<BoolImm> false}
+#  19: @cross_entropy_40:CNode_210{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> _cross_entropy}
+#  20: @cross_entropy_40:CNode_197{[0]: ValueNode<Primitive> Switch, [1]: CNode_196, [2]: ValueNode<FuncGraph> cross_entropy_198, [3]: ValueNode<FuncGraph> cross_entropy_41}
+#  21: @cross_entropy_40:CNode_199{[0]: CNode_197}
+#  22: @cross_entropy_40:CNode_211{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> nll_loss}
+#  23: @cross_entropy_40:CNode_212{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> _innner_log_softmax}
+#  24: @cross_entropy_40:CNode_213{[0]: ValueNode<Primitive> Return, [1]: CNode_200}
+#  25: @cross_entropy_201:CNode_214{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> neg}
+#  26: @cross_entropy_201:CNode_215{[0]: CNode_214, [1]: ValueNode<Int64Imm> 100}
+
+
+subgraph attr:
+subgraph instance: cross_entropy_41 : 000001DE9C386D40
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010~4104, 0~116/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+subgraph @cross_entropy_41 parent: [subgraph @cross_entropy_40]() {
+
+#------------------------> 12
+  %0(CNode_216) = call @cross_entropy_42()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+  Return(%0)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4102~4103, 4~91/    if target.dtype in [mstype.float32, mstype.float16]:/
+}
+# Order:
+#   1: @cross_entropy_41:CNode_216{[0]: ValueNode<FuncGraph> cross_entropy_42}
+#   2: @cross_entropy_41:CNode_217{[0]: ValueNode<Primitive> Return, [1]: CNode_216}
+
+
+subgraph attr:
+after_block: 1
+subgraph instance: cross_entropy_42 : 000001DE9C387DF0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010~4104, 0~116/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+subgraph @cross_entropy_42 parent: [subgraph @cross_entropy_40]() {
+  %0(CNode_211) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], nll_loss)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 11~19/    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)/
+  %1(CNode_212) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], _innner_log_softmax)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 20~39/    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)/
+  %2(CNode_204) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], eq)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4101, 21~36/    class_dim = 0 if input.ndim == 1 else 1/
+  %3(CNode_203) = getattr(%para0_input, "ndim")
+      : (<Tensor[Float32], (64, 690)>, <String, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4101, 21~31/    class_dim = 0 if input.ndim == 1 else 1/
+  %4(CNode_205) = %2(%3, I64(1))
+      : (<Int64, NoShape>, <Int64, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4101, 21~36/    class_dim = 0 if input.ndim == 1 else 1/
+  %5(CNode_206) = Cond(%4, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4101, 16~43/    class_dim = 0 if input.ndim == 1 else 1/
+  %6(CNode_207) = Switch(%5, @cross_entropy_208, @cross_entropy_209)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4101, 16~43/    class_dim = 0 if input.ndim == 1 else 1/
+  %7(class_dim) = %6()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4101, 16~43/    class_dim = 0 if input.ndim == 1 else 1/
+  %8(CNode_218) = %1($(@cross_entropy_40:para0_input), %7)
+      : (<Tensor[Float32], (64, 690)>, <Int64, NoShape>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 20~57/    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)/
+  %9(CNode_184) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], neg)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010, 59~63/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+  %10(CNode_185) = %9(I64(100))
+      : (<Int64, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4010, 59~63/def cross_entropy(input, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+
+#------------------------> 13
+  %11(CNode_219) = %0(%8, $(@cross_entropy_40:para0_target), $(@cross_entropy_40:para0_weight), %10, "mean", F32(0))
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Int32], (64)>, <Tensor[Float32], ()>, <Int64, NoShape>, <String, NoShape>, <Float32, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 11~116/    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)/
+  Return(%11)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 4~116/    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)/
+}
+# Order:
+#   1: @cross_entropy_220:CNode_221{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   2: @cross_entropy_42:CNode_218{[0]: CNode_212, [1]: param_input, [2]: class_dim}
+#   3: @cross_entropy_220:CNode_222{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   4: @cross_entropy_42:CNode_219{[0]: CNode_211, [1]: CNode_218, [2]: param_target, [3]: param_weight, [4]: CNode_185, [5]: ValueNode<StringImm> mean, [6]: ValueNode<FP32Imm> 0}
+#   5: @cross_entropy_42:CNode_223{[0]: ValueNode<Primitive> Return, [1]: CNode_219}
+
+
+subgraph attr:
+subgraph instance: nll_loss_43 : 000001DE9CEA0550
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4129~4209, 0~14/def nll_loss(inputs, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+subgraph @nll_loss_43(%para0_inputs, %para0_target, %para0_weight, %para0_ignore_index, %para0_reduction, %para0_label_smoothing) {
+  %0(CNode_224) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], eq)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192, 7~16/    if ndim == 2:/
+  %1(ndim) = getattr(%para0_inputs, "ndim")
+      : (<Tensor[Float32], (64, 690)>, <String, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4191, 11~22/    ndim = inputs.ndim/
+  %2(CNode_225) = %0(%1, I64(2))
+      : (<Int64, NoShape>, <Int64, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192, 7~16/    if ndim == 2:/
+  %3(CNode_226) = Cond(%2, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192~4208, 4~36/    if ndim == 2:/
+  %4(CNode_227) = Switch(%3, @nll_loss_44, @nll_loss_228)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192~4208, 4~36/    if ndim == 2:/
+
+#------------------------> 14
+  %5(CNode_229) = %4()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192~4208, 4~36/    if ndim == 2:/
+  %6(CNode_230) = call @nll_loss_231(%5)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4104, 11~19/    return nll_loss(_innner_log_softmax(input, class_dim), target, weight, ignore_index, reduction, label_smoothing)/
+  Return(%6)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4192~4208, 4~36/    if ndim == 2:/
+}
+# Order:
+#   1: @nll_loss_43:ndim{[0]: ValueNode<Primitive> getattr, [1]: param_inputs, [2]: ValueNode<StringImm> ndim}
+#   2: @nll_loss_43:CNode_224{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> eq}
+#   3: @nll_loss_43:CNode_225{[0]: CNode_224, [1]: ndim, [2]: ValueNode<Int64Imm> 2}
+#   4: @nll_loss_43:CNode_226{[0]: ValueNode<Primitive> Cond, [1]: CNode_225, [2]: ValueNode<BoolImm> false}
+#   5: @nll_loss_43:CNode_232{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> _nll_loss}
+#   6: @nll_loss_43:CNode_227{[0]: ValueNode<Primitive> Switch, [1]: CNode_226, [2]: ValueNode<FuncGraph> nll_loss_44, [3]: ValueNode<FuncGraph> nll_loss_228}
+#   7: @nll_loss_43:CNode_229{[0]: CNode_227}
+#   8: @nll_loss_43:CNode_230{[0]: ValueNode<FuncGraph> nll_loss_231, [1]: CNode_229}
+#   9: @nll_loss_43:CNode_233{[0]: ValueNode<Primitive> Return, [1]: CNode_230}
+#  10: @nll_loss_234:CNode_235{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> neg}
+#  11: @nll_loss_234:CNode_236{[0]: CNode_235, [1]: ValueNode<Int64Imm> 100}
+
+
+subgraph attr:
+subgraph instance: nll_loss_44 : 000001DE9CE9EF10
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4129~4209, 0~14/def nll_loss(inputs, target, weight=None, ignore_index=-100, reduction='mean', label_smoothing=0.0):/
+subgraph @nll_loss_44 parent: [subgraph @nll_loss_43]() {
+  %0(CNode_232) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], _nll_loss)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %1(CNode_237) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], neg)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 40~42/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %2(CNode_238) = %1(I64(1))
+      : (<Int64, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 40~42/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+
+#------------------------> 15
+  %3(ret) = %0($(@nll_loss_43:para0_inputs), $(@nll_loss_43:para0_target), %2, $(@nll_loss_43:para0_weight), $(@nll_loss_43:para0_ignore_index), $(@nll_loss_43:para0_reduction), $(@nll_loss_43:para0_label_smoothing))
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Int32], (64)>, <Int64, NoShape>, <Tensor[Float32], ()>, <Int64, NoShape>, <String, NoShape>, <Float32, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~93/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  Return(%3)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 8~93/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+}
+# Order:
+#   1: @nll_loss_44:CNode_237{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> neg}
+#   2: @nll_loss_44:CNode_238{[0]: CNode_237, [1]: ValueNode<Int64Imm> 1}
+#   3: @nll_loss_239:CNode_240{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   4: @nll_loss_44:ret{[0]: CNode_232, [1]: param_inputs, [2]: param_target, [3]: CNode_238, [4]: param_weight, [5]: param_ignore_index, [6]: param_reduction, [7]: param_label_smoothing}
+#   5: @nll_loss_239:CNode_241{[0]: ValueNode<FuncGraph> nll_loss_242, [1]: ret}
+#   6: @nll_loss_44:CNode_243{[0]: ValueNode<Primitive> Return, [1]: ret}
+
+
+subgraph attr:
+subgraph instance: _nll_loss_45 : 000001DE9CEA8AD0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4212~4253, 0~15/def _nll_loss(inputs, target, target_dim=-1, weight=None, ignore_index=None, reduction='none', label_smoothing=0.0):/
+subgraph @_nll_loss_45(%para0_inputs, %para0_target, %para0_target_dim, %para0_weight, %para0_ignore_index, %para0_reduction, %para0_label_smoothing) {
+  %0(CNode_244) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], eq)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214, 7~37/    if target.ndim == inputs.ndim - 1:/
+  %1(CNode_245) = getattr(%para0_target, "ndim")
+      : (<Tensor[Int32], (64)>, <String, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214, 7~18/    if target.ndim == inputs.ndim - 1:/
+  %2(CNode_246) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], sub)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214, 22~37/    if target.ndim == inputs.ndim - 1:/
+  %3(CNode_247) = getattr(%para0_inputs, "ndim")
+      : (<Tensor[Float32], (64, 690)>, <String, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214, 22~33/    if target.ndim == inputs.ndim - 1:/
+  %4(CNode_248) = %2(%3, I64(1))
+      : (<Int64, NoShape>, <Int64, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214, 22~37/    if target.ndim == inputs.ndim - 1:/
+  %5(CNode_249) = %0(%1, %4)
+      : (<Int64, NoShape>, <Int64, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214, 7~37/    if target.ndim == inputs.ndim - 1:/
+  %6(CNode_250) = Cond(%5, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214~4215, 4~47/    if target.ndim == inputs.ndim - 1:/
+  %7(CNode_251) = Switch(%6, @_nll_loss_252, @_nll_loss_253)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214~4215, 4~47/    if target.ndim == inputs.ndim - 1:/
+  %8(CNode_254) = %7()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214~4215, 4~47/    if target.ndim == inputs.ndim - 1:/
+
+#------------------------> 16
+  %9(CNode_255) = call @_nll_loss_46(%8)
+      : (<Tensor[Int32], (64, 1)>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  Return(%9)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4214~4215, 4~47/    if target.ndim == inputs.ndim - 1:/
+}
+# Order:
+#   1: @_nll_loss_45:CNode_245{[0]: ValueNode<Primitive> getattr, [1]: param_target, [2]: ValueNode<StringImm> ndim}
+#   2: @_nll_loss_45:CNode_247{[0]: ValueNode<Primitive> getattr, [1]: param_inputs, [2]: ValueNode<StringImm> ndim}
+#   3: @_nll_loss_45:CNode_246{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> sub}
+#   4: @_nll_loss_45:CNode_248{[0]: CNode_246, [1]: CNode_247, [2]: ValueNode<Int64Imm> 1}
+#   5: @_nll_loss_45:CNode_244{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> eq}
+#   6: @_nll_loss_45:CNode_249{[0]: CNode_244, [1]: CNode_245, [2]: CNode_248}
+#   7: @_nll_loss_45:CNode_250{[0]: ValueNode<Primitive> Cond, [1]: CNode_249, [2]: ValueNode<BoolImm> false}
+#   8: @_nll_loss_45:CNode_251{[0]: ValueNode<Primitive> Switch, [1]: CNode_250, [2]: ValueNode<FuncGraph> _nll_loss_252, [3]: ValueNode<FuncGraph> _nll_loss_253}
+#   9: @_nll_loss_45:CNode_254{[0]: CNode_251}
+#  10: @_nll_loss_45:CNode_255{[0]: ValueNode<FuncGraph> _nll_loss_46, [1]: CNode_254}
+#  11: @_nll_loss_45:CNode_256{[0]: ValueNode<Primitive> Return, [1]: CNode_255}
+#  12: @_nll_loss_45:CNode_257{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> equal_}
+#  13: @_nll_loss_45:CNode_258{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> ops}
+#  14: @_nll_loss_45:CNode_259{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> gather_}
+#  15: @_nll_loss_45:CNode_260{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> neg_}
+#  16: @_nll_loss_45:CNode_261{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> gather_d_}
+#  17: @_nll_loss_45:CNode_262{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> SymbolStr: 'Namespace:mindspore.ops.function.nn_func', [2]: ValueNode<Symbol> ones_like_}
+#  18: @_nll_loss_263:CNode_264{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> neg}
+#  19: @_nll_loss_263:CNode_265{[0]: CNode_264, [1]: ValueNode<Int64Imm> 1}
+
+
+subgraph attr:
+after_block: 1
+subgraph instance: _nll_loss_46 : 000001DE9CEAC800
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4212~4253, 0~15/def _nll_loss(inputs, target, target_dim=-1, weight=None, ignore_index=None, reduction='none', label_smoothing=0.0):/
+subgraph @_nll_loss_46 parent: [subgraph @_nll_loss_45](%para0_phi_target) {
+  %0(CNode_266) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], is_not)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4216, 7~31/    if ignore_index is not None:/
+  %1(CNode_267) = %0($(@_nll_loss_45:para0_ignore_index), None)
+      : (<Int64, NoShape>, <None, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4216, 7~31/    if ignore_index is not None:/
+  %2(CNode_268) = Cond(%1, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4216~4220, 4~29/    if ignore_index is not None:/
+  %3(CNode_269) = Switch(%2, @_nll_loss_270, @_nll_loss_271)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4216~4220, 4~29/    if ignore_index is not None:/
+  %4(CNode_272) = %3()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4216~4220, 4~29/    if ignore_index is not None:/
+  %5(CNode_273) = TupleGetItem(%4, I64(0))
+      : (<Tuple[Tensor[Int32],Tensor[Bool]], TupleShape((64, 1), (64, 1))>, <Int64, NoShape>) -> (<Tensor[Int32], (64, 1)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %6(CNode_274) = TupleGetItem(%4, I64(1))
+      : (<Tuple[Tensor[Int32],Tensor[Bool]], TupleShape((64, 1), (64, 1))>, <Int64, NoShape>) -> (<Tensor[Bool], (64, 1)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+
+#------------------------> 17
+  %7(CNode_275) = call @_nll_loss_47(%5, %6)
+      : (<Tensor[Int32], (64, 1)>, <Tensor[Bool], (64, 1)>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  Return(%7)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4216~4220, 4~29/    if ignore_index is not None:/
+}
+# Order:
+#   1: @_nll_loss_46:CNode_266{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> is_not}
+#   2: @_nll_loss_46:CNode_267{[0]: CNode_266, [1]: param_ignore_index, [2]: ValueNode<None> None}
+#   3: @_nll_loss_46:CNode_268{[0]: ValueNode<Primitive> Cond, [1]: CNode_267, [2]: ValueNode<BoolImm> false}
+#   4: @_nll_loss_46:CNode_269{[0]: ValueNode<Primitive> Switch, [1]: CNode_268, [2]: ValueNode<FuncGraph> _nll_loss_270, [3]: ValueNode<FuncGraph> _nll_loss_271}
+#   5: @_nll_loss_46:CNode_272{[0]: CNode_269}
+#   6: @_nll_loss_46:CNode_275{[0]: ValueNode<FuncGraph> _nll_loss_47, [1]: CNode_273, [2]: CNode_274}
+#   7: @_nll_loss_46:CNode_276{[0]: ValueNode<Primitive> Return, [1]: CNode_275}
+#   8: @_nll_loss_46:CNode_273{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_272, [2]: ValueNode<Int64Imm> 0}
+#   9: @_nll_loss_46:CNode_274{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_272, [2]: ValueNode<Int64Imm> 1}
+
+
+subgraph attr:
+after_block: 1
+subgraph instance: _nll_loss_47 : 000001DE9CEAD8B0
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4212~4253, 0~15/def _nll_loss(inputs, target, target_dim=-1, weight=None, ignore_index=None, reduction='none', label_smoothing=0.0):/
+subgraph @_nll_loss_47 parent: [subgraph @_nll_loss_45](%para0_phi_target, %para0_phi_non_pad_mask) {
+  %0(CNode_277) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], is_not)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221, 7~25/    if weight is not None:/
+  %1(CNode_278) = %0($(@_nll_loss_45:para0_weight), None)
+      : (<Tensor[Float32], ()>, <None, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221, 7~25/    if weight is not None:/
+  %2(CNode_279) = Cond(%1, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221~4234, 4~39/    if weight is not None:/
+  %3(CNode_280) = Switch(%2, @_nll_loss_48, @_nll_loss_281)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221~4234, 4~39/    if weight is not None:/
+
+#------------------------> 18
+  %4(CNode_282) = %3()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221~4234, 4~39/    if weight is not None:/
+  %5(CNode_283) = TupleGetItem(%4, I64(0))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %6(CNode_284) = TupleGetItem(%4, I64(1))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %7(CNode_285) = TupleGetItem(%4, I64(2))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %8(CNode_286) = TupleGetItem(%4, I64(3))
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %9(CNode_287) = call @_nll_loss_288(%5, %6, %7, %8)
+      : (<null>, <null>, <null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  Return(%9)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4221~4234, 4~39/    if weight is not None:/
+}
+# Order:
+#   1: @_nll_loss_47:CNode_277{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> is_not}
+#   2: @_nll_loss_47:CNode_278{[0]: CNode_277, [1]: param_weight, [2]: ValueNode<None> None}
+#   3: @_nll_loss_47:CNode_279{[0]: ValueNode<Primitive> Cond, [1]: CNode_278, [2]: ValueNode<BoolImm> false}
+#   4: @_nll_loss_47:CNode_280{[0]: ValueNode<Primitive> Switch, [1]: CNode_279, [2]: ValueNode<FuncGraph> _nll_loss_48, [3]: ValueNode<FuncGraph> _nll_loss_281}
+#   5: @_nll_loss_47:CNode_282{[0]: CNode_280}
+#   6: @_nll_loss_47:CNode_287{[0]: ValueNode<FuncGraph> _nll_loss_288, [1]: CNode_283, [2]: CNode_284, [3]: CNode_285, [4]: CNode_286}
+#   7: @_nll_loss_47:CNode_289{[0]: ValueNode<Primitive> Return, [1]: CNode_287}
+#   8: @_nll_loss_47:CNode_283{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_282, [2]: ValueNode<Int64Imm> 0}
+#   9: @_nll_loss_47:CNode_284{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_282, [2]: ValueNode<Int64Imm> 1}
+#  10: @_nll_loss_47:CNode_285{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_282, [2]: ValueNode<Int64Imm> 2}
+#  11: @_nll_loss_47:CNode_286{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_282, [2]: ValueNode<Int64Imm> 3}
+
+
+subgraph attr:
+subgraph instance: _nll_loss_48 : 000001DE9CEAA110
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4212~4253, 0~15/def _nll_loss(inputs, target, target_dim=-1, weight=None, ignore_index=None, reduction='none', label_smoothing=0.0):/
+subgraph @_nll_loss_48 parent: [subgraph @_nll_loss_47]() {
+  %0(CNode_290) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], ne)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224, 11~27/        if inputs.ndim != 2:/
+  %1(CNode_291) = getattr($(@_nll_loss_45:para0_inputs), "ndim")
+      : (<Tensor[Float32], (64, 690)>, <String, NoShape>) -> (<Int64, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224, 11~22/        if inputs.ndim != 2:/
+  %2(CNode_292) = %0(%1, I64(2))
+      : (<Int64, NoShape>, <Int64, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224, 11~27/        if inputs.ndim != 2:/
+  %3(CNode_293) = Cond(%2, Bool(0))
+      : (<Bool, NoShape>, <Bool, NoShape>) -> (<Bool, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224~4226, 8~53/        if inputs.ndim != 2:/
+  %4(CNode_294) = Switch(%3, @_nll_loss_295, @_nll_loss_296)
+      : (<Bool, NoShape>, <Func, NoShape>, <Func, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224~4226, 8~53/        if inputs.ndim != 2:/
+  %5(CNode_297) = %4()
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224~4226, 8~53/        if inputs.ndim != 2:/
+  %6(CNode_298) = TupleGetItem(%5, I64(0))
+      : (<Tuple[Tensor[Float32]*2], TupleShape((64, 690), ())>, <Int64, NoShape>) -> (<Tensor[Float32], (64, 690)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  %7(CNode_299) = TupleGetItem(%5, I64(1))
+      : (<Tuple[Tensor[Float32]*2], TupleShape((64, 690), ())>, <Int64, NoShape>) -> (<Tensor[Float32], ()>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+
+#------------------------> 19
+  %8(CNode_300) = call @_nll_loss_49(%6, %7)
+      : (<Tensor[Float32], (64, 690)>, <Tensor[Float32], ()>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  Return(%8)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4224~4226, 8~53/        if inputs.ndim != 2:/
+}
+# Order:
+#   1: @_nll_loss_301:CNode_302{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   2: @_nll_loss_48:loss_weights{[0]: CNode_259, [1]: param_weight, [2]: param_phi_target, [3]: ValueNode<Int64Imm> 0}
+#   3: @_nll_loss_48:orig_shape{[0]: ValueNode<Primitive> getattr, [1]: param_inputs, [2]: ValueNode<StringImm> shape}
+#   4: @_nll_loss_48:CNode_291{[0]: ValueNode<Primitive> getattr, [1]: param_inputs, [2]: ValueNode<StringImm> ndim}
+#   5: @_nll_loss_48:CNode_290{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> ne}
+#   6: @_nll_loss_48:CNode_292{[0]: CNode_290, [1]: CNode_291, [2]: ValueNode<Int64Imm> 2}
+#   7: @_nll_loss_48:CNode_293{[0]: ValueNode<Primitive> Cond, [1]: CNode_292, [2]: ValueNode<BoolImm> false}
+#   8: @_nll_loss_48:CNode_294{[0]: ValueNode<Primitive> Switch, [1]: CNode_293, [2]: ValueNode<FuncGraph> _nll_loss_295, [3]: ValueNode<FuncGraph> _nll_loss_296}
+#   9: @_nll_loss_48:CNode_297{[0]: CNode_294}
+#  10: @_nll_loss_48:CNode_300{[0]: ValueNode<FuncGraph> _nll_loss_49, [1]: CNode_298, [2]: CNode_299}
+#  11: @_nll_loss_48:CNode_303{[0]: ValueNode<Primitive> Return, [1]: CNode_300}
+#  12: @_nll_loss_48:CNode_298{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_297, [2]: ValueNode<Int64Imm> 0}
+#  13: @_nll_loss_48:CNode_299{[0]: ValueNode<Primitive> TupleGetItem, [1]: CNode_297, [2]: ValueNode<Int64Imm> 1}
+
+
+subgraph attr:
+after_block: 1
+subgraph instance: _nll_loss_49 : 000001DE9CEAE960
+# In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4212~4253, 0~15/def _nll_loss(inputs, target, target_dim=-1, weight=None, ignore_index=None, reduction='none', label_smoothing=0.0):/
+subgraph @_nll_loss_49 parent: [subgraph @_nll_loss_48](%para0_phi_inputs, %para0_phi_weight) {
+  %0(CNode_260) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], neg_)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4229, 15~19/        loss = neg_(gather_d_(weighted_inputs, target_dim, target))/
+  %1(CNode_261) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], gather_d_)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4229, 20~29/        loss = neg_(gather_d_(weighted_inputs, target_dim, target))/
+  %2(CNode_304) = resolve(NameSpace[Ast: 'Namespace:mindspore._extends.parse.trope'], mul)
+      : (<External, NoShape>, <External, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4227, 26~41/        weighted_inputs = inputs * weight/
+  %3(weighted_inputs) = %2(%para0_phi_inputs, %para0_phi_weight)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4227, 26~41/        weighted_inputs = inputs * weight/
+  %4(CNode_305) = getattr(%3, "view")
+      : (<null>, <String, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4228, 26~46/        weighted_inputs = weighted_inputs.view(orig_shape)/
+  %5(orig_shape) = getattr($(@_nll_loss_45:para0_inputs), "shape")
+      : (<Tensor[Float32], (64, 690)>, <String, NoShape>) -> (<Tuple[Int64*2], TupleShape(NoShape, NoShape)>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4223, 21~33/        orig_shape = inputs.shape/
+  %6(weighted_inputs) = %4(%5)
+      : (<Tuple[Int64*2], TupleShape(NoShape, NoShape)>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4228, 26~58/        weighted_inputs = weighted_inputs.view(orig_shape)/
+  %7(CNode_306) = %1(%6, $(@_nll_loss_45:para0_target_dim), $(@_nll_loss_47:para0_phi_target))
+      : (<null>, <Int64, NoShape>, <Tensor[Int32], (64, 1)>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4229, 20~66/        loss = neg_(gather_d_(weighted_inputs, target_dim, target))/
+  %8(loss) = %0(%7)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4229, 15~67/        loss = neg_(gather_d_(weighted_inputs, target_dim, target))/
+  %9(CNode_259) = resolve(NameSpace[SymbolStr: 'Namespace:mindspore.ops.function.nn_func'], gather_)
+      : (<External, NoShape>, <External, NoShape>) -> (<Func, NoShape>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4222, 23~30/        loss_weights = gather_(weight, target, 0)/
+
+#------------------------> 20
+  %10(loss_weights) = %9($(@_nll_loss_45:para0_weight), $(@_nll_loss_47:para0_phi_target), I64(0))
+      : (<Tensor[Float32], ()>, <Tensor[Int32], (64, 1)>, <Int64, NoShape>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4222, 23~49/        loss_weights = gather_(weight, target, 0)/
+  %11(CNode_307) = getattr(%6, "sum")
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~46/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %12(CNode_308) = resolve(NameSpace[CommonOPS: 'Namespace:mindspore._extends.parse.trope'], make_dict)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %13(CNode_309) = resolve(NameSpace[CommonOPS: 'Namespace:mindspore._extends.parse.trope'], MakeTuple)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %14(CNode_310) = %13("axis", "keepdims")
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %15(CNode_311) = resolve(NameSpace[CommonOPS: 'Namespace:mindspore._extends.parse.trope'], MakeTuple)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %16(CNode_312) = %15($(@_nll_loss_45:para0_target_dim), Bool(1))
+      : (<Int64, NoShape>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %17(CNode_313) = %12(%14, %16)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %18(CNode_314) = UnpackCall_unpack_call(%11, %17)
+      : (<null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 27~78/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %19(smooth_loss) = %0(%18)
+      : (<null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4230, 22~79/        smooth_loss = neg_(weighted_inputs.sum(axis=target_dim, keepdims=True))/
+  %20(CNode_315) = MakeTuple(%8, %10, %19, %para0_phi_inputs)
+      : (<null>, <null>, <null>, <null>) -> (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4193, 14~23/        ret = _nll_loss(inputs, target, -1, weight, ignore_index, reduction, label_smoothing)/
+  Return(%20)
+      : (<null>)
+      #scope: (Default/network-WithLossCell/_loss_fn-ArcFaceLoss)
+      # In file C:\anaconda\envs\mindspore_rover\lib\site-packages\mindspore\ops\function\nn_func.py:4222~4230, 8~79/        loss_weights = gather_(weight, target, 0)/
+}
+# Order:
+#   1: @_nll_loss_49:CNode_304{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> Ast: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> mul}
+#   2: @_nll_loss_49:weighted_inputs{[0]: CNode_304, [1]: param_phi_inputs, [2]: param_phi_weight}
+#   3: @_nll_loss_49:CNode_305{[0]: ValueNode<Primitive> getattr, [1]: weighted_inputs, [2]: ValueNode<StringImm> view}
+#   4: @_nll_loss_316:CNode_317{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   5: @_nll_loss_49:weighted_inputs{[0]: CNode_305, [1]: orig_shape}
+#   6: @_nll_loss_316:CNode_318{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   7: @_nll_loss_49:CNode_306{[0]: CNode_261, [1]: weighted_inputs, [2]: param_target_dim, [3]: param_phi_target}
+#   8: @_nll_loss_316:CNode_319{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#   9: @_nll_loss_49:loss{[0]: CNode_260, [1]: CNode_306}
+#  10: @_nll_loss_49:CNode_307{[0]: ValueNode<Primitive> getattr, [1]: weighted_inputs, [2]: ValueNode<StringImm> sum}
+#  11: @_nll_loss_49:CNode_309{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  12: @_nll_loss_49:CNode_310{[0]: CNode_309, [1]: ValueNode<StringImm> axis, [2]: ValueNode<StringImm> keepdims}
+#  13: @_nll_loss_49:CNode_311{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  14: @_nll_loss_49:CNode_312{[0]: CNode_311, [1]: param_target_dim, [2]: ValueNode<BoolImm> true}
+#  15: @_nll_loss_49:CNode_308{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> make_dict}
+#  16: @_nll_loss_49:CNode_313{[0]: CNode_308, [1]: CNode_310, [2]: CNode_312}
+#  17: @_nll_loss_49:CNode_314{[0]: ValueNode<UnpackCall> MetaFuncGraph-unpack_call.320, [1]: CNode_307, [2]: CNode_313}
+#  18: @_nll_loss_316:CNode_321{[0]: ValueNode<Primitive> resolve, [1]: ValueNode<NameSpace> CommonOPS: 'Namespace:mindspore._extends.parse.trope', [2]: ValueNode<Symbol> MakeTuple}
+#  19: @_nll_loss_49:smooth_loss{[0]: CNode_260, [1]: CNode_314}
+#  20: @_nll_loss_49:CNode_322{[0]: ValueNode<Primitive> Return, [1]: CNode_315}
+#  21: @_nll_loss_49:CNode_315{[0]: ValueNode<Primitive> MakeTuple, [1]: loss, [2]: loss_weights, [3]: smooth_loss, [4]: param_phi_inputs}
+
+
+# ===============================================================================================
+# The total of function graphs in evaluation stack: 21/23 (Ignored 2 internal frames).
+# ===============================================================================================
+
+
+# ===============================================================================================
+# The rest function graphs are the following:
+# ===============================================================================================
+No more function graphs.
+
